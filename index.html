@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interleave Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body><main>
+<header>
+<div><h1>Interleave Lab</h1><p>并发排程实验台　/　逐步放行线程，定位第一次丢失的更新。</p></div>
+<div class="tools"><button id="broken">读改写样例</button><button id="atomic">原子加样例</button><button id="open">导入 JSON</button><input type="file" id="file" accept=".json" hidden><button id="export" class="primary">导出回放 ↓</button></div>
+</header>
+<div role="alert" id="error"></div>
+<div class="columns">
+<aside class="stack">
+<section class="box stack">
+<div class="line"><h2>线程脚本</h2><small id="draft"></small></div>
+<div class="fields"><label>共享初值<input id="init" type="number" required></label><label>期望终值<input id="target" type="number" required></label></div>
+<textarea id="code" rows="5" spellcheck="false" aria-label="线程脚本"></textarea>
+<button id="apply" class="primary">应用并枚举</button>
+<p>每行一个线程，用逗号分隔操作。每个线程有一个独立的局部寄存器 r。</p>
+<details><summary>指令参考</summary>
+<dl><dt>load</dt><dd>读取共享 x 到 r</dd><dt>add n</dt><dd>只改局部 r</dd><dt>store</dt><dd>把 r 写回 x</dd><dt>atomic n</dt><dd>单步原子加 n 到 x</dd></dl>
+<p>2–4 线程，最多 24 步。add 与 store 之前先 load。n 可以为负整数。</p></details>
+</section>
+<section class="box stack"><div class="line"><h2>全部终值</h2><small id="states"></small></div>
+<div id="distribution"></div><p>点击一行载入完整见证路径。计数表示合法顺序的数量，不代表实际发生概率。</p></section>
+</aside>
+<div class="stack">
+<section class="box metric"><div><span>共享 x</span><b id="x"></b></div><div><span>已执行</span><b id="step"></b></div><div><span>合法顺序</span><b id="total"></b></div><div><span>偏离目标</span><b class="warn" id="bad"></b></div></section>
+<section class="box stack">
+<div class="line"><h2>选择下一条指令</h2><div class="tools"><button id="reset">清空步骤</button><button id="back">后退</button><button id="play">回放</button></div></div>
+<div id="lanes"></div>
+<div class="line focus"><div id="future" aria-live="polite"></div><button id="counter">补全失败路径</button></div>
+</section>
+<section class="box stack">
+<div class="line"><h2>执行记录</h2><small>点击序号可回到该步</small></div>
+<div id="trail"></div>
+<div class="scroll"><table><thead><tr><th>序号</th><th>关卡</th><th>动作</th><th>局部 r</th><th>共享 x</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+</div></div>
+<footer>顺序一致的单共享变量模型。每次只放行一条指令，线程内部顺序固定。可用 node workers.js replay.json 对导出脚本做真实工作线程复核。</footer>
+</main>
+<script src="core.js"></script>
+<script src="ui.js"></script>
+<script src="app.js"></script>
+</body></html>
