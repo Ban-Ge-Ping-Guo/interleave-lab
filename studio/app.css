@@ -1,0 +1,23 @@
+main{display:grid;grid-template-columns:1fr clamp(325px,26vw,410px);gap:2.5vw;padding:22px 0;min-height:545px;height:calc(100vh - 154px)}
+section,aside{min-width:0;min-height:0;display:flex;flex-direction:column;gap:12px}section{justify-content:space-between}
+aside{border-left:1px solid var(--border);padding-left:2vw;overflow:auto;gap:14px}
+#tree{flex:1;min-height:0;overflow:auto}#tree svg{min-width:640px;width:100%;height:100%;font-family:var(--mono),"Microsoft YaHei UI"}
+#tree g[data-do]:hover circle:first-child{fill:white;stroke-width:5}
+.current{stroke-dasharray:1 19;animation:pulse 2.7s linear infinite;opacity:.83}
+@keyframes pulse{to{stroke-dashoffset:-60}}
+#num{font:clamp(45px,5vw,74px)/1 Georgia;overflow-wrap:anywhere}#stats{border-bottom:1px solid var(--border);padding:4px 0 18px}#stats>div:last-child{text-align:right}#stats em{font:22px var(--mono)}
+.thread{border-left:2px solid var(--c);padding:7px 12px 8px;background:color-mix(in srgb,var(--c) 5%,transparent);margin:6px 0 11px}
+.thread b{color:var(--c);font:22px var(--mono)}.thread button{color:var(--c);border-color:var(--c);min-width:97px}
+.code{font:15px/1.6 var(--mono);color:var(--muted);margin-top:9px}.here{color:var(--c)}.done{opacity:.56}
+#message{line-height:1.85;min-height:56px}#outcomes{margin-top:auto}#outcomes .row{margin-top:9px}
+footer{padding:16px 0;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:16px}
+#trace{flex:1;justify-content:center}#trace small,#trace button{background:var(--panel);padding:7px 12px;border-radius:3px;color:var(--muted)}#trace .reached{color:var(--accent)}#hover{font-size:13px;color:var(--accent)}
+@media(max-width:1000px){main{display:block;height:auto}#tree{flex:none;height:470px}aside{padding:18px 0;border:0}footer{flex-wrap:wrap}#trace{flex:auto}}
+#magnify{display:none}
+@media(max-width:720px){
+ #magnify{display:inline-block;align-self:center}
+ #plot.expanded{touch-action:pan-x pan-y}
+ #plot.expanded [data-edge]{touch-action:none}
+ section #tree:not(.expanded),section #board:not(.expanded),section #plot:not(.expanded),section #diagram:not(.expanded),section #stream:not(.expanded){height:clamp(200px,66vw,404px)}
+ section #tree:not(.expanded) svg,section #board:not(.expanded) svg,section #plot:not(.expanded) svg,section #diagram:not(.expanded) svg,section #stream:not(.expanded) svg{min-width:0;min-height:0}
+}
